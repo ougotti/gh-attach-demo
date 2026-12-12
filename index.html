@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>プロフィール設定（デモ）</title>
+<style>
+  body { font-family: "Segoe UI", "Yu Gothic UI", sans-serif; margin: 0; background: #f6f8fa; color: #1f2328; }
+  main { max-width: 420px; margin: 24px auto; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 24px; }
+  h1 { font-size: 20px; margin: 0 0 16px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  input { width: 100%; box-sizing: border-box; padding: 8px; font-size: 15px; border: 1px solid #d0d7de; border-radius: 6px; }
+  input.invalid { border-color: #cf222e; }
+  .field { margin-bottom: 20px; }
+  button { padding: 8px 20px; font-size: 15px; background: #1f883d; color: #fff; border: 0; border-radius: 6px; }
+  .error-banner { background: #ffebe9; color: #82071e; border-bottom: 1px solid #ff8182; padding: 10px 16px; }
+  .error-inline { color: #cf222e; font-size: 13px; margin-top: 6px; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="error" class="error-banner" role="alert" hidden>名前を入力してください</div>
+<main>
+  <h1>プロフィール設定</h1>
+  <form id="form" novalidate>
+    <div class="field">
+      <label for="name">名前</label>
+      <input id="name" name="name" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="email">メールアドレス</label>
+      <input id="email" name="email" value="taro@example.com">
+    </div>
+    <button type="submit">保存</button>
+  </form>
+</main>
+<script>
+  const form = document.getElementById('form');
+  const name = document.getElementById('name');
+  const error = document.getElementById('error');
+  function validate() {
+    const empty = name.value.trim() === '';
+    error.hidden = !empty;
+    name.classList.toggle('invalid', empty);
+    return !empty;
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); validate(); });
+  name.addEventListener('input', () => { if (!error.hidden) validate(); });
+  // スクショ用: URL に #submit を付けると、空のまま保存した状態を再現する
+  if (location.hash === '#submit') form.requestSubmit();
+</script>
+</body>
+</html>
