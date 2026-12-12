@@ -18,13 +18,13 @@
 </style>
 </head>
 <body>
-<div id="error" class="error-banner" role="alert" hidden>名前を入力してください</div>
 <main>
   <h1>プロフィール設定</h1>
   <form id="form" novalidate>
     <div class="field">
       <label for="name">名前</label>
-      <input id="name" name="name" autocomplete="name">
+      <input id="name" name="name" autocomplete="name" aria-describedby="error">
+      <div id="error" class="error-inline" role="alert" hidden>名前を入力してください</div>
     </div>
     <div class="field">
       <label for="email">メールアドレス</label>
